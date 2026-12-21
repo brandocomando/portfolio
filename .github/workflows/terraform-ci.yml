@@ -21,10 +21,10 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: '1.8.5'
           terraform_wrapper: false
@@ -95,7 +95,7 @@ jobs:
         continue-on-error: true
 
       - name: Post Terraform Plan to PR
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         if: always() && github.event_name == 'pull_request'
         env:
           FMT_OUTCOME: ${{ steps.fmt.outcome }}
